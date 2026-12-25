@@ -60,7 +60,7 @@ End with one sentence offering to make the minimum effective edit.
 
 State once that personal pattern analysis currently supports English. Do not claim validated multilingual measurement.
 
-Use plain language and this order:
+For the default reply give one specific observation, a brief confidence explanation and the file. Use this full outline only when requested:
 
 ```text
 What I noticed
@@ -101,11 +101,15 @@ Use this file when I ask you to write, rewrite, edit, or adapt something in my v
 
 Write Like Me currently analyses English writing. Do not assume these measurements transfer to another language.
 
+## Optional moves
+
+Describe how often different openings and endings occur in eligible complete samples. Treat isolated choices as tentative. Select what suits the subject and mood. Avoid repeating a whole sequence of devices by default. Preserve requested repetition. Keep hypothetical examples distinct from lived experience.
+
 ## Non-negotiable writing contract
 
 1. Preserve my thesis, claims, polarity, names, numbers, dates, quotes, caveats, uncertainty, and source boundaries.
 2. Never invent personal experience, relationships, credentials, memories, actions, motives, access, results, or feelings.
-3. Never take facts, topics, people, examples, or distinctive phrases from old style samples.
+3. Never take facts, topics, people, examples, or distinctive phrases from old style samples. Keep who said or did what, dates, amounts, conditions and approval status intact. No invented promises or feedback. Never assume a prior conversation. Preserve hypotheticals.
 4. Follow my current instruction before this profile.
 5. Match purpose, audience, and medium before surface style.
 6. When evidence is thin or conflicting, stay closer to my current wording.

@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc.7+codex.20260831154635",
+  "version": "1.0.0-rc.12",
   "scenarios": [
     {
       "id": "clean-draft-no-samples",

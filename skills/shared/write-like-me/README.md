@@ -126,13 +126,14 @@ After committing and pushing a change to your private `ai-workbench` remote, run
 
 ## Update from HopLittleBunny
 
-The installed source matches [v1.0.0-rc.7](https://github.com/HopLittleBunny/write-like-me/tree/v1.0.0-rc.7/skills/write-like-me) with an added **Bundled writing profile** section in `SKILL.md`. This is a separate update from pulling your own repository. Keep the [MIT licence](LICENSE) and review any licence changes upstream.
+The installed source matches [v1.0.0-rc.12](https://github.com/HopLittleBunny/write-like-me/tree/v1.0.0-rc.12/skills/write-like-me) with an added **Bundled writing profile** section in `SKILL.md`. This is a separate update from pulling your own repository. Keep the [MIT licence](LICENSE) and review any licence changes upstream.
 
-1. Start with a clean, committed copy of this folder. Pick a tag from [upstream releases](https://github.com/HopLittleBunny/write-like-me/releases). The example compares rc.7 with rc.12. On later updates, set `old` to the last tag you applied. Run these blocks in order in the same Terminal window. Stop if any command fails.
+1. Start with a clean, committed copy of this folder. Pick a tag from [upstream releases](https://github.com/HopLittleBunny/write-like-me/releases). Set `new` to the reviewed release tag when prompted. On later updates, set `old` to the last tag you applied. Run these blocks in order in the same Terminal window. Stop if any command fails.
 
 ```bash
-old=v1.0.0-rc.7
-new=v1.0.0-rc.12
+old=v1.0.0-rc.12
+printf 'Enter the new release tag (including v) '
+read -r new
 localdir=skills/shared/write-like-me
 upstream=$(mktemp -d)
 git clone https://github.com/HopLittleBunny/write-like-me.git "$upstream/source"
@@ -154,14 +155,16 @@ echo "$upstream"
 
 3. Open `new-skill.md` in the printed directory. Copy the **Bundled writing profile** heading and paragraph from the existing `SKILL.md` into the new file below the main title. Save the result as `review/skills/shared/write-like-me/SKILL.md` in that directory. Check for any new instructions that conflict with reading the bundled profile. Update the installed version and link in the review copy of this README. Preserve both personal Markdown files.
 
-4. Verify the review copy before merging. The two comparisons should print nothing. The original rc.7 installation has four packaging test errors because the standalone folder lacks upstream’s plugin manifest. Investigate any additional failures. Test the chat ZIP from the review folder too.
+4. Verify the review copy before merging. The two comparisons should print nothing. Run the suite in the complete upstream checkout with the customised skill in place. Packaging tests need the upstream plugin manifest. Test the chat ZIP from the review folder too.
 
 ```bash
 cmp "$localdir/MY_WRITING_PATTERN.md" "$upstream/review/$localdir/MY_WRITING_PATTERN.md"
 cmp "$localdir/GLOBAL_INSTRUCTIONS.md" "$upstream/review/$localdir/GLOBAL_INSTRUCTIONS.md"
 git -C "$upstream/review" status --short
 git -C "$upstream/review" diff --check
-python3 -B "$upstream/review/$localdir/scripts/run_tests.py"
+git -C "$upstream/source" checkout --detach "$new"
+cp "$upstream/review/$localdir/SKILL.md" "$upstream/source/skills/write-like-me/SKILL.md"
+python3 -B "$upstream/source/skills/write-like-me/scripts/run_tests.py"
 ```
 
 5. Once satisfied, commit only the reviewed skill files in the review worktree. From the original clone, merge the update and remove the clean worktree. Push when ready, then follow [Sync your computers](#sync-your-computers).

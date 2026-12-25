@@ -1,15 +1,35 @@
 # AI Workbench
 
-Reusable AI skills, prompts, workflows, scripts, and templates shared across tools and projects.
+Reusable AI settings, skills, prompts, workflows and scripts shared across tools and projects.
+
+## Portable global settings
+
+[GLOBAL_SETTINGS.md](settings/global/GLOBAL_SETTINGS.md) contains the writing and semantic commit rules for both platforms. Keep personal defaults here. The repository’s own `AGENTS.md` governs work inside this project.
+
+| App | Where to use the file |
+| --- | --- |
+| [ChatGPT](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions) | Paste the contents into **Settings > Personalization > Custom Instructions**. |
+| [Claude Chat](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features) | Paste into **Settings > Your Claude > Instructions**. |
+| [Codex](https://developers.openai.com/codex/guides/agents-md/) | Use as `~/.codex/AGENTS.md`. A non-empty `AGENTS.override.md` takes precedence. |
+| [Claude Code](https://code.claude.com/docs/en/memory) | Use as `~/.claude/CLAUDE.md`. |
+
+On a new computer, clone this repo and follow the [Write Like Me setup](skills/shared/write-like-me/README.md) for each app. The local setup commands link the settings file on a fresh install. If you have existing rules, merge the relevant sections once and keep unrelated instructions. The settings file contains defaults. The separate skill folder supplies the workflow and your profile.
+
+After pulling changes, restart local sessions. Refresh pasted copies manually. Chat apps cannot read the clone directly.
+
+## Coding projects
+
+Copy [AGENTS.md](settings/coding/AGENTS.md) to the root of a new coding project to reuse the coding and verification guidelines. If the project already has instructions, merge the relevant sections.
 
 ## Structure
 
+- `settings/coding/`: Coding guidelines for individual projects.
+- `settings/global/`: Personal instructions shared across platforms.
 - `skills/codex/`: Codex skills, kept in their complete skill-folder format.
 - `skills/shared/`: Skills that work across AI agents.
 - `prompts/`: Reusable prompts grouped by task or domain.
 - `workflows/`: Multi-step procedures that may combine prompts, skills, scripts, and external tools.
 - `scripts/`: Standalone helper scripts that are not bundled inside a specific skill.
-- `templates/`: Reusable output templates.
 
 ## Current skills
 

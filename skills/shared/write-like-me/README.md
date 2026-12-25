@@ -13,14 +13,20 @@ For both tabs on a Mac, follow both links in the relevant row. Local sessions re
 
 Clone `ai-workbench` or run `git pull --ff-only` in your existing clean clone. For each command below, start at the repository root. On macOS, type `cd ` in Terminal, drag the cloned folder into the window and press Return. Keep the clone in place after linking it.
 
+## Global settings
+
+[GLOBAL_SETTINGS.md](../../../settings/global/GLOBAL_SETTINGS.md) contains your cross-platform defaults. The separate `GLOBAL_INSTRUCTIONS.md` in this folder is specific to the writing skill. The commands below link the global settings on a fresh installation. If an instructions file already exists, they leave it intact and tell you where to merge the settings. Keep any unrelated rules. If you previously used only the writing rule, replace that section and avoid duplicating the semantic commit rule.
+
 ## Claude Code
 
-Use a **local** session on your Mac. The commands below make the skill available across projects and add one line to your personal Claude instructions. They preserve any existing instructions.
+Use a **local** session on your Mac. The commands below make the skill available across projects and link your personal Claude instructions on a fresh install.
 
 ```bash
 skill="$PWD/skills/shared/write-like-me"
 (
   set -e
+  settings="$PWD/settings/global/GLOBAL_SETTINGS.md"
+  test -r "$settings" || { echo "Run from the updated ai-workbench root."; exit 1; }
   test -r "$skill/SKILL.md" && test -r "$skill/GLOBAL_INSTRUCTIONS.md" && test -r "$skill/MY_WRITING_PATTERN.md" || {
     echo "Check you are in the updated ai-workbench folder."
     exit 1
@@ -33,20 +39,25 @@ skill="$PWD/skills/shared/write-like-me"
     ln -s "$skill" "$dest"
   fi
   file="$HOME/.claude/CLAUDE.md"
-  rule='@~/.claude/skills/write-like-me/GLOBAL_INSTRUCTIONS.md'
-  grep -Fqx "$rule" "$file" 2>/dev/null || printf '\n%s\n' "$rule" >> "$file"
+  if [ -e "$file" ] || [ -L "$file" ]; then
+    [ "$file" -ef "$settings" ] || echo "Existing instructions preserved. Merge $settings into $file manually."
+  else
+    ln -s "$settings" "$file"
+  fi
 )
 ```
 
-Start a new local session in **Code**. Approve the instructions import if prompted. If your app blocks the import, paste the contents of `GLOBAL_INSTRUCTIONS.md` into `~/.claude/CLAUDE.md` instead. Keep any unrelated rules. See [personal skills](https://code.claude.com/docs/en/skills) and [instruction imports](https://code.claude.com/docs/en/memory).
+Start a new local session in **Code**. If links are blocked, paste the contents of `settings/global/GLOBAL_SETTINGS.md` into `~/.claude/CLAUDE.md` instead. Keep any unrelated rules. See [personal skills](https://code.claude.com/docs/en/skills) and [user instructions](https://code.claude.com/docs/en/memory).
 
 ## Codex
 
-Use a local session. This uses the [personal skills folder](https://developers.openai.com/codex/skills/) on new machines and reuses the existing link on the original Mac. It adds the writing rule to your [global instructions](https://developers.openai.com/codex/guides/agents-md/). If the command reports a conflict, inspect the existing file before replacing anything.
+Use a local session. This uses the [personal skills folder](https://developers.openai.com/codex/skills/) on new machines and reuses the existing link on the original Mac. It links the shared file on a fresh install of your [global instructions](https://developers.openai.com/codex/guides/agents-md/). If the command reports a conflict, inspect the existing file before replacing anything.
 
 ```bash
 (
   set -e
+  settings="$PWD/settings/global/GLOBAL_SETTINGS.md"
+  test -r "$settings" || { echo "Run from the updated ai-workbench root."; exit 1; }
   skill="$PWD/skills/shared/write-like-me"
   home="${CODEX_HOME:-$HOME/.codex}"
   dest="$HOME/.agents/skills/write-like-me"
@@ -60,13 +71,6 @@ Use a local session. This uses the [personal skills folder](https://developers.o
     if [ -e "$dest" ] || [ -L "$dest" ]; then echo "Check both Codex skill folders for duplicates."; exit 1; fi
     dest="$legacy"
   fi
-  rule="For all prose, use \$write-like-me. Read and follow $dest/GLOBAL_INSTRUCTIONS.md before drafting. Load the skill from $dest/SKILL.md. Skip code."
-  if [ "$dest" = "$HOME/.codex/skills/write-like-me" ]; then
-    rule='For all prose, use $write-like-me. Read and follow ~/.codex/skills/write-like-me/GLOBAL_INSTRUCTIONS.md before drafting. Load the skill from ~/.codex/skills/write-like-me/SKILL.md. Skip code.'
-  fi
-  if grep -Fq 'write-like-me' "$file" 2>/dev/null && ! grep -Fqx "$rule" "$file"; then
-    echo "Review the existing writing rule in $file"; exit 1
-  fi
   profile="$HOME/.write-like-me/MY_WRITING_PATTERN.md"
   for linkpath in "$dest" "$profile"; do
     target="$skill"
@@ -78,7 +82,11 @@ Use a local session. This uses the [personal skills folder](https://developers.o
   mkdir -p "$home" "$(dirname "$dest")" "$HOME/.write-like-me"
   [ -e "$dest" ] || ln -s "$skill" "$dest"
   [ -e "$profile" ] || ln -s "$skill/MY_WRITING_PATTERN.md" "$profile"
-  grep -Fqx "$rule" "$file" 2>/dev/null || printf '\n## Writing style\n\n%s\n' "$rule" >> "$file"
+  if [ -e "$file" ] || [ -L "$file" ]; then
+    [ "$file" -ef "$settings" ] || echo "Existing instructions preserved. Merge $settings into $file manually."
+  else
+    ln -s "$settings" "$file"
+  fi
 )
 ```
 
@@ -94,7 +102,7 @@ This ZIP includes your personal profile and executable scripts. Review them befo
   cd skills/shared
   zipfile="$HOME/Downloads/write-like-me-$(date +%Y%m%d%H%M%S).zip"
   zip -q -r "$zipfile" write-like-me/{SKILL.md,MY_WRITING_PATTERN.md,GLOBAL_INSTRUCTIONS.md,LICENSE,references,scripts/build_starter_voice_file.py,scripts/update_writing_pattern.py,scripts/verify_rewrite.py} -x '*/__pycache__/*' '*.pyc' '*/.DS_Store'
-  pbcopy < write-like-me/GLOBAL_INSTRUCTIONS.md
+  pbcopy < ../../settings/global/GLOBAL_SETTINGS.md
   echo "$zipfile"
 )
 ```
@@ -104,12 +112,12 @@ This ZIP includes your personal profile and executable scripts. Review them befo
 [Make the chat upload](#make-the-chat-upload) first.
 
 1. In **Chat**, open **Plugins > Add > Upload plugin** and choose the ZIP. If your sidebar shows **Customize**, use **Customize > Skills > + > Create skill > Upload a skill**. Check that Write Like Me is enabled. [Claude’s upload guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
-2. Open **Settings > Your Claude > Instructions** and paste the [writing instructions](GLOBAL_INSTRUCTIONS.md) after any existing instructions. Save. In the older layout, look under **Settings > Account > Instructions for Claude**. These preferences apply across your account. [Claude’s personalisation guide](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features)
+2. Open **Settings > Your Claude > Instructions** and paste the [global settings](../../../settings/global/GLOBAL_SETTINGS.md) after any existing instructions. Save. In the older layout, look under **Settings > Account > Instructions for Claude**. These preferences apply across your account. [Claude’s personalisation guide](https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features)
 
 ## ChatGPT
 
 1. [Make the chat upload](#make-the-chat-upload). In [ChatGPT’s Skills tab](https://help.openai.com/en/articles/20001066-skills-in-chatgpt), open **Plugins > Skills > Add > Upload from your computer**. Select the ZIP. Keep access private and check that the skill is enabled.
-2. Open **Settings > Personalization > Custom Instructions**. Enable customisation, append the contents of [GLOBAL_INSTRUCTIONS.md](GLOBAL_INSTRUCTIONS.md) to your existing instructions and save. [OpenAI’s instructions guide](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
+2. Open **Settings > Personalization > Custom Instructions**. Enable customisation, append the contents of [GLOBAL_SETTINGS.md](../../../settings/global/GLOBAL_SETTINGS.md) to your existing instructions and save. [OpenAI’s instructions guide](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 3. If skill uploads are unavailable on your plan or workspace, attach `MY_WRITING_PATTERN.md` to a conversation and ask ChatGPT to follow it for prose. This fallback gives voice guidance only. It does not install the skill or run its checks.
 
 ## Check the default behaviour
@@ -122,7 +130,7 @@ Check that both conditions survive. Where activity details are available, look f
 
 ## Sync your computers
 
-After committing and pushing a change to your private `ai-workbench` remote, run `git pull --ff-only` in each other clone and start new local sessions. Refresh any manually pasted instructions. For ChatGPT and Claude Chat, rebuild the ZIP and replace the old upload. Update the account instructions if they changed. Edits made in a chat do not sync back to this repository.
+After committing and pushing a change to your private `ai-workbench` remote, run `git pull --ff-only` in each other clone and start new local sessions. Refresh any manually pasted instructions. For ChatGPT and Claude Chat, rebuild the ZIP and replace the old upload. Update the account instructions when `settings/global/GLOBAL_SETTINGS.md` changes. Edits made in a chat do not sync back to this repository.
 
 ## Update from HopLittleBunny
 

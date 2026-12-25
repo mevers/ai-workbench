@@ -2,7 +2,7 @@
 
 ## Purpose and locations
 
-The coaching records folder provides continuity across Codex conversations and working folders. Its files are human-readable and editable. Keep the smallest useful record, not a transcript or a second copy of the work second brain.
+The coaching records folder provides continuity across conversations, apps and working folders. Its files are human-readable and editable. Keep the smallest useful record, not a transcript or a second copy of the work second brain.
 
 - `README.md`: navigation and current context/session links.
 - `profile.md`: editable coach name, communication preferences, user background, and stable context.

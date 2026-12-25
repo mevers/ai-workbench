@@ -29,9 +29,12 @@ def check_setup(skill_root, records_override=None):
         return ['Cannot read the coaching records folder. Confirm its location and access.']
 
     required = {
-        skill_root: ['SKILL.md', 'agents/openai.yaml', 'references/records.md', 'references/onboarding.md'],
+        skill_root: ['SKILL.md', 'references/records.md', 'references/onboarding.md'],
         records_root: [],
     }
+    metadata_path = skill_root / 'agents/openai.yaml'
+    if metadata_path.exists():
+        required[skill_root].append('agents/openai.yaml')
     contents = {}
     for root, filenames in required.items():
         for filename in filenames:
@@ -43,11 +46,12 @@ def check_setup(skill_root, records_override=None):
             except (OSError, UnicodeError):
                 errors.append('Required file is missing or unreadable: ' + filename)
 
-    metadata = contents.get(skill_root / 'agents/openai.yaml', '')
-    if not re.search(r'^\s+allow_implicit_invocation:\s*false\s*$', metadata, re.M):
-        errors.append('Explicit-only invocation policy is missing.')
-    if '$management-coach' not in metadata:
-        errors.append('UI starter prompt needs the stable skill invocation.')
+    if metadata_path in contents:
+        metadata = contents[metadata_path]
+        if not re.search(r'^\s+allow_implicit_invocation:\s*false\s*$', metadata, re.M):
+            errors.append('Explicit-only invocation policy is missing.')
+        if '$management-coach' not in metadata:
+            errors.append('UI starter prompt needs the stable skill invocation.')
 
     for root in required:
         for path in root.rglob('*'):
@@ -85,7 +89,7 @@ def main():
         for error in errors:
             print('FAIL: ' + error)
         return 1
-    print('PASS: Configuration, records access, explicit invocation, links, and writing checks.')
+    print('PASS: Configuration, records access, optional metadata, links, and writing checks.')
     print('Note: This read-only check does not verify write permission, fresh-session discovery, or coaching behaviour.')
     return 0
 

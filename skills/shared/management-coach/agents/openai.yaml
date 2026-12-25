@@ -1,0 +1,6 @@
+interface:
+  display_name: "Management coach"
+  short_description: "Your thinking partner for data science leadership"
+  default_prompt: "Use $management-coach. Help me think through a leadership challenge."
+policy:
+  allow_implicit_invocation: false

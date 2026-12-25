@@ -18,6 +18,7 @@ Reusable AI skills, prompts, workflows, scripts, and templates shared across too
 - `skills/codex/management-coach`: Sam, your personal management coach for data science leadership, explicitly invoked with `$management-coach` and backed by a separate coaching records folder.
 - `skills/codex/linkedin-extract`: Extract structured YAML from LinkedIn profile and job URLs using a user-authenticated Playwright browser.
 - `skills/shared/process-clips`: Process COG Clipper captures through COG’s existing braindump skill and clear completed captures from the inbox.
+- [Write Like Me](skills/shared/write-like-me/README.md) includes the writing profile, shared instructions and setup for Claude Chat, Claude Code, ChatGPT and Codex, plus instructions for syncing with HopLittleBunny.
 
 ## Local setup
 

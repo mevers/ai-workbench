@@ -1,6 +1,0 @@
-interface:
-  display_name: "Write Like Me — Voice Pattern"
-  short_description: "Draft, rewrite or finish a thought in your voice"
-  default_prompt: "Use $write-like-me to help with my writing."
-policy:
-  allow_implicit_invocation: true

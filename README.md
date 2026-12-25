@@ -13,7 +13,7 @@ Reusable AI settings, skills, prompts, workflows and scripts shared across tools
 | [Codex](https://developers.openai.com/codex/guides/agents-md/) | Use as `~/.codex/AGENTS.md`. A non-empty `AGENTS.override.md` takes precedence. |
 | [Claude Code](https://code.claude.com/docs/en/memory) | Use as `~/.claude/CLAUDE.md`. |
 
-On a new computer, clone this repo and follow the [Write Like Me setup](skills/shared/write-like-me/README.md) for each app. The local setup commands link the settings file on a fresh install. If you have existing rules, merge the relevant sections once and keep unrelated instructions. The settings file contains defaults. The separate skill folder supplies the workflow and your profile.
+Follow the [Write Like Me setup](skills/external/write-like-me/README.md) to use your [writing profile](settings/write-like-me/MY_WRITING_PATTERN.md) with your preferred app. Keep any existing instructions when merging settings.
 
 After pulling changes, restart local sessions. Refresh pasted copies manually. Chat apps cannot read the clone directly.
 
@@ -25,41 +25,59 @@ Copy [AGENTS.md](settings/coding/AGENTS.md) to the root of a new coding project 
 
 - `settings/coding/`: Coding guidelines for individual projects.
 - `settings/global/`: Personal instructions shared across platforms.
+- `settings/write-like-me/`: Personal writing profile.
 - `skills/codex/`: Codex skills, kept in their complete skill-folder format.
-- `skills/shared/`: Skills that work across AI agents.
+- `skills/shared/`: Local skills for multiple agents.
+- `skills/external/`: Installation guides for third-party skills.
 - `prompts/`: Reusable prompts grouped by task or domain.
 - `workflows/`: Multi-step procedures that may combine prompts, skills, scripts, and external tools.
 - `scripts/`: Standalone helper scripts that are not bundled inside a specific skill.
 
-## Current skills
+## Local skills
 
-- `skills/codex/blink-book`: Create Blinkist-style learning curricula from nonfiction books, with source-based key ideas, original visuals, and comprehension checks; also supports summary-only and assessment-only modes.
-- `skills/codex/comment-python-code`: Add concise comments to Python files or snippets without changing executable code or adding docstrings.
-- `skills/shared/management-coach`: Sam, your personal management coach for data science leadership. [Set up Sam for ChatGPT, Codex, Claude Chat or Claude Code](skills/shared/management-coach/README.md).
-- `skills/codex/linkedin-extract`: Extract structured YAML from LinkedIn profile and job URLs using a user-authenticated Playwright browser.
-- `skills/shared/process-clips`: Process COG Clipper captures through COG’s existing braindump skill and clear completed captures from the inbox.
-- [Write Like Me](skills/shared/write-like-me/README.md) includes the writing profile, shared instructions and setup for Claude Chat, Claude Code, ChatGPT and Codex, plus instructions for syncing with HopLittleBunny.
+| Skill | Purpose |
+| --- | --- |
+| [blink-book](skills/codex/blink-book/SKILL.md) | Turn nonfiction books into short lessons and quizzes. |
+| [comment-python-code](skills/codex/comment-python-code/SKILL.md) | Add comments without changing Python code. |
+| [linkedin-extract](skills/codex/linkedin-extract/SKILL.md) | Extract LinkedIn profiles and job listings as YAML. |
+| [management-coach](skills/shared/management-coach/README.md) | Work through data science leadership challenges with Sam. |
+| [process-clips](skills/shared/process-clips/SKILL.md) | Process captures from the COG Clipper inbox. |
 
-## Local setup
+## External skills
 
-```bash
-python3 -m pip install -r requirements.txt
-python3 -m playwright install chromium
-```
+| Skill | Purpose |
+| --- | --- |
+| [plan-ceo-review](skills/external/plan-ceo-review/README.md) | Challenge a proposal’s business case and scope. |
+| [plan-eng-review](skills/external/plan-eng-review/README.md) | Review a technical design and its test coverage. |
+| [systematic-debugging](skills/external/systematic-debugging/README.md) | Trace a failure to its cause and verify the fix. |
+| [write-like-me](skills/external/write-like-me/README.md) | Draft and edit text in your own voice. |
+| [writing-skills](skills/external/writing-skills/README.md) | Create and test agent skills. |
 
-## Use skills from any repo
+## Install a local skill
 
-Codex auto-discovers skills from `~/.codex/skills`. Keep the canonical skill source in this repo, then symlink it into the Codex skills directory:
+Install a skill once for your chosen agent. It’s then available from within every project.
+
+The example below links `management-coach` from `~/Workspace/ai-workbench`.
+
+**Codex**
 
 ```bash
 mkdir -p ~/.codex/skills
-ln -s /path/to/ai-workbench/skills/codex/linkedin-extract ~/.codex/skills/linkedin-extract
+ln -s "$HOME/Workspace/ai-workbench/skills/shared/management-coach" ~/.codex/skills/
 ```
 
-After that, Codex can use `linkedin-extract` while working from any project folder, including the career knowledge base.
+**Claude Code**
 
-If a skill is not symlinked, reference it explicitly in the prompt:
+```bash
+mkdir -p ~/.claude/skills
+ln -s "$HOME/Workspace/ai-workbench/skills/shared/management-coach" ~/.claude/skills/
+```
 
-```text
-Use the linkedin-extract skill at /path/to/ai-workbench/skills/codex/linkedin-extract to extract this LinkedIn profile: <url>
+Start a new session and ask your agent to use `management-coach`.
+
+## Python dependencies
+
+```bash
+python3 -m pip install -r "$HOME/Workspace/ai-workbench/requirements.txt"
+python3 -m playwright install chromium
 ```

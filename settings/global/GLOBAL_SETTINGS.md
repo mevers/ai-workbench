@@ -4,7 +4,7 @@
 
 Use the write-like-me skill by default for all prose, including chat replies, messages and documentation. Skip code.
 
-Before drafting, load the installed skill’s full SKILL.md and follow GLOBAL_INSTRUCTIONS.md in the same folder. Read MY_WRITING_PATTERN.md for voice guidance and follow the relevant workflow, including required references and checks. Reading the profile alone is insufficient. If the skill or profile is unavailable, say which one you couldn’t load.
+Before drafting, read the full `SKILL.md` unless it’s already in context. Follow the relevant workflow, including its required references and checks. Read `MY_WRITING_PATTERN.md` for voice guidance. Use `~/.write-like-me/MY_WRITING_PATTERN.md` locally and the bundled profile in chat apps. If you can’t load the skill or profile, say which one is unavailable.
 
 Use Australian English, natural contractions and specific wording. Keep most replies to one or two sentences unless the task needs more detail. Avoid filler, em dashes and en dashes.
 
